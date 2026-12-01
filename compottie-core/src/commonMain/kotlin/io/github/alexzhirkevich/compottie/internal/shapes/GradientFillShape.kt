@@ -20,6 +20,7 @@ import io.github.alexzhirkevich.compottie.internal.animation.defaultOpacity
 import io.github.alexzhirkevich.compottie.internal.content.Content
 import io.github.alexzhirkevich.compottie.internal.content.DrawingContent
 import io.github.alexzhirkevich.compottie.internal.content.PathContent
+import io.github.alexzhirkevich.compottie.internal.content.PathSources
 import io.github.alexzhirkevich.compottie.internal.content.nameOrDefault
 import io.github.alexzhirkevich.compottie.internal.effects.LayerEffectsState
 import io.github.alexzhirkevich.compottie.internal.helpers.FillRule
@@ -80,6 +81,9 @@ internal class GradientFillShape(
 
     @Transient
     private val pathBuilder = PathBuilder()
+
+    @Transient
+    private val pathSources = PathSources()
 
     @Transient
     private val fillType =  fillRule?.asPathFillType() ?: path.fillType
@@ -148,13 +152,7 @@ internal class GradientFillShape(
 
         state.thisLayer.effectsApplier.applyTo(paint, state, effectsState)
 
-        path.rewind()
-
-        pathContents.fastForEach {
-            pathBuilder.addPath(it.getPath(state), parentMatrix)
-        }
-        pathBuilder.setTo(path)
-        path.fillType = fillType
+        buildPath(state, parentMatrix)
 
         roundShape?.applyTo(paint, state)
 
@@ -168,13 +166,19 @@ internal class GradientFillShape(
         state: AnimationState,
         outBounds: MutableRect
     ) {
-        path.rewind()
-        pathContents.fastForEach {
-            pathBuilder.addPath(it.getPath(state), parentMatrix)
-        }
-        pathBuilder.setTo(path)
+        buildPath(state, parentMatrix)
         outBounds.set(path.getBounds())
         outBounds.extendBy(1f)
+    }
+
+    private fun buildPath(state: AnimationState, matrix: Matrix) {
+        if (!pathSources.collect(pathContents, state, matrix)) {
+            return
+        }
+        pathSources.paths.fastForEach {
+            pathBuilder.addPath(it, matrix)
+        }
+        pathBuilder.setTo(path)
     }
 
     override fun setDynamicProperties(basePath: String?, properties: DynamicShapeLayerProvider?) {
