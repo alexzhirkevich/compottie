@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.nativePaint
 
 // the same as  androidx.compose.ui.graphics.setFrom but without arbitraty check
 internal fun android.graphics.Matrix.setFromInternal(matrix: Matrix) {
@@ -62,7 +63,7 @@ internal actual fun Canvas.saveLayer(rect : MutableRect, paint : Paint, flag : I
                 /* top = */ rect.top,
                 /* right = */ rect.right,
                 /* bottom = */ rect.bottom,
-                /* paint = */ paint.asFrameworkPaint(),
+                /* paint = */ paint.nativePaint,
                 /* saveFlags = */ flag
             )
         } else {
@@ -71,7 +72,7 @@ internal actual fun Canvas.saveLayer(rect : MutableRect, paint : Paint, flag : I
                 /* top = */rect.top,
                 /* right = */rect.right,
                 /* bottom = */rect.bottom,
-                /* paint = */paint.asFrameworkPaint()
+                /* paint = */paint.nativePaint
             )
         }
     } catch (t : ClassCastException){
