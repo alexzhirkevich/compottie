@@ -58,10 +58,6 @@ import kotlin.coroutines.CoroutineContext
  * the animation have translucent overlapping shapes and always test if it works fine for your animation
  * @param clipToCompositionBounds if drawing should be clipped to the [composition].width X [composition].height rect
  * @param clipTextToBoundingBoxes if text should be clipped to its bounding boxes (if provided in animation)
- * @param enableTextGrouping disable line-to-char splitting. Enable this to correctly render texts
- * in locales such as Arabic. This feature forces to use fonts over glyphs and disables text tracking.
- * However, if you have texts rendered with fonts and don't use tracking, you can try enable this option
- * for any locales as this feature greatly improves texts performance
  * @param enableMergePaths enable experimental merge paths feature. Most of the time animation doesn't need
  * it even if it contains merge paths. This feature should only be enabled for tested animations
  * @param enableExpressions enable experimental expressions feature. Changing this parameter after
@@ -80,7 +76,6 @@ public fun rememberLottiePainter(
     applyOpacityToLayers : Boolean = false,
     clipToCompositionBounds : Boolean = true,
     clipTextToBoundingBoxes: Boolean = false,
-    enableTextGrouping : Boolean = false,
     enableMergePaths: Boolean = false,
     enableExpressions: Boolean,
     expressionEngineFactory : ExpressionsEngineFactory
@@ -115,7 +110,6 @@ public fun rememberLottiePainter(
                     clipTextToBoundingBoxes = clipTextToBoundingBoxes,
                     textMeasurer = textMeasurer,
                     clipToCompositionBounds = clipToCompositionBounds,
-                    enableTextGrouping = enableTextGrouping,
                     enableMergePaths = enableMergePaths,
                     enableExpressions = enableExpressions,
                     applyOpacityToLayers = applyOpacityToLayers,
@@ -167,7 +161,6 @@ public fun rememberLottiePainter(
                 clipTextToBoundingBoxes = clipTextToBoundingBoxes,
                 textMeasurer = textMeasurer,
                 clipToCompositionBounds = clipToCompositionBounds,
-                enableTextGrouping = enableTextGrouping,
                 enableMergePaths = enableMergePaths,
                 enableExpressions = enableExpressions,
                 applyOpacityToLayers = applyOpacityToLayers,
@@ -263,7 +256,6 @@ internal class LottiePainterImpl(
     textMeasurer: TextMeasurer,
     applyOpacityToLayers : Boolean,
     clipTextToBoundingBoxes : Boolean,
-    enableTextGrouping : Boolean,
     clipToCompositionBounds : Boolean,
     enableMergePaths : Boolean,
     enableExpressions : Boolean,
@@ -288,18 +280,17 @@ internal class LottiePainterImpl(
 
     private val animationState = AnimationState(
         composition = composition,
+        textMeasurer = textMeasurer,
         assets = assets.associateBy(LottieAsset::id),
         fonts = fonts,
         theme = theme,
         frame = frame,
-        textMeasurer = textMeasurer,
         applyOpacityToLayers = applyOpacityToLayers,
         clipToCompositionBounds = clipToCompositionBounds,
         clipTextToBoundingBoxes = clipTextToBoundingBoxes,
         enableMergePaths = enableMergePaths,
-        layer = compositionLayer,
         enableExpressions = enableExpressions,
-        enableTextGrouping = enableTextGrouping,
+        layer = compositionLayer,
         coroutineContext = coroutineContext,
         expressionEngineFactory = expressionEngineFactory
     )
@@ -352,3 +343,38 @@ internal class LottiePainterImpl(
         return animationState.onFrame(frame, block)
     }
 }
+
+
+@Deprecated("Maintained for binary compatibility", level = DeprecationLevel.HIDDEN)
+@OptIn(InternalCompottieApi::class)
+@Composable
+public fun rememberLottiePainter(
+    composition : LottieComposition?,
+    progress : () -> Float,
+    assetsManager: LottieAssetsManager? = null,
+    fontManager: LottieFontManager? = null,
+    coroutineContext: CoroutineContext = remember { Compottie.ioDispatcher() },
+    dynamicProperties : LottieDynamicProperties? = null,
+    theme : String? = null,
+    applyOpacityToLayers : Boolean = false,
+    clipToCompositionBounds : Boolean = true,
+    clipTextToBoundingBoxes: Boolean = false,
+    enableTextGrouping : Boolean = false,
+    enableMergePaths: Boolean = false,
+    enableExpressions: Boolean,
+    expressionEngineFactory : ExpressionsEngineFactory
+) : LottiePainter  = rememberLottiePainter(
+    composition = composition,
+    progress = progress,
+    assetsManager = assetsManager,
+    fontManager = fontManager,
+    coroutineContext = coroutineContext,
+    dynamicProperties = dynamicProperties,
+    theme = theme,
+    applyOpacityToLayers = applyOpacityToLayers,
+    clipToCompositionBounds = clipToCompositionBounds,
+    clipTextToBoundingBoxes = clipTextToBoundingBoxes,
+    enableMergePaths = enableMergePaths,
+    enableExpressions = enableExpressions,
+    expressionEngineFactory = expressionEngineFactory
+)
