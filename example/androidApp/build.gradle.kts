@@ -8,12 +8,17 @@ plugins {
 
 android {
     namespace = "io.github.alexzhirkevich.compottie.example.android"
-    compileSdk = (findProperty("android.compileSdk") as String).toInt()
-
+    val compileSdk = (findProperty("android.compileSdk") as String)
+    val major = compileSdk.substringBefore('.').toInt()
+    val minor = compileSdk.substringAfter('.', "").toIntOrNull()
+    compileSdk {
+        version = release(major) {
+            if (minor != null) minorApiLevel = minor
+        }
+    }
     defaultConfig {
         applicationId = namespace
         minSdk = (findProperty("android.minSdk") as String).toInt()
-        targetSdk = (findProperty("android.targetSdk") as String).toInt()
         versionCode = 1
         versionName = project.version.toString()
 

@@ -46,8 +46,16 @@ kotlin {
 
     android {
         namespace = androidNamespace
-        compileSdk = (findProperty("android.compileSdk") as String).toInt()
         minSdk = (findProperty("android.minSdk") as String).toInt()
+
+        val compileSdk = (findProperty("android.compileSdk") as String)
+        val major = compileSdk.substringBefore('.').toInt()
+        val minor = compileSdk.substringAfter('.', "").toIntOrNull()
+        compileSdk {
+            version = release(major) {
+                if (minor != null) minorApiLevel = minor
+            }
+        }
 
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(_jvmTarget))

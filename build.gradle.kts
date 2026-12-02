@@ -147,7 +147,9 @@ fun Project.multiplatformSetup() {
 
 fun Project.androidLibrarySetup() {
     val androidNamespace = group.toString() + path.replace("-", "").split(":").joinToString(".")
-    val androidCompileSdk = (findProperty("android.compileSdk") as String).toInt()
+    val androidCompileSdk = (findProperty("android.compileSdk") as String)
+    val major = androidCompileSdk.substringBefore('.').toInt()
+    val minor = androidCompileSdk.substringAfter('.', "").toIntOrNull()
     val androidMinSdk = (findProperty("android.minSdk") as String).toInt()
 
     // The android target is provided by com.android.kotlin.multiplatform.library
@@ -157,7 +159,11 @@ fun Project.androidLibrarySetup() {
     kotlin {
         targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
             namespace = androidNamespace
-            compileSdk = androidCompileSdk
+            compileSdk {
+                version = release(major) {
+                    if (minor != null) minorApiLevel = minor
+                }
+            }
             minSdk = androidMinSdk
             compilerOptions {
                 jvmTarget.set(JvmTarget.fromTarget(_jvmTarget))
