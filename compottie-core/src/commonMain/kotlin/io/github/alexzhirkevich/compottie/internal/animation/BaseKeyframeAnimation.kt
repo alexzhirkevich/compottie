@@ -136,10 +136,11 @@ internal open class BaseKeyframeAnimation<T : Any, K, KF : Keyframe<K>>(
             keyframes.isEmpty() -> -2
             frame <= firstFrame -> -1
             frame >= lastFrame -> keyframes.lastIndex
-            lastKf?.let {
-                val i = timeIntervals.getOrNull(it) ?: return@let false
-                frame >= i.start && frame <= i.endInclusive
-            } == true -> lastKf!!
+//            lastKf?.let {
+//                val i = timeIntervals.getOrNull(it) ?: return@let false
+//                frame >= i.start && frame < i.endInclusive
+//            } == true -> lastKf!!
+
             else -> timeIntervals.binarySearch {
                 when {
                     frame < it.start -> 1
@@ -148,9 +149,8 @@ internal open class BaseKeyframeAnimation<T : Any, K, KF : Keyframe<K>>(
                 }
             }.also {
                 require(it >= 0, InvalidKeyframeError)
+//                lastKf = it
             }
-        }.also {
-            lastKf = it
         }
     }
 

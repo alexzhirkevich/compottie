@@ -237,7 +237,7 @@ internal abstract class BaseStrokeShape() : Shape, DrawingContent {
                 if (currentPathGroup == null) {
                     currentPathGroup = PathGroup(trimPathContentBefore)
                 }
-                currentPathGroup!!.paths.add(content)
+                currentPathGroup.paths.add(content)
             } else if (content is RoundShape){
                 roundShape = content
             }
