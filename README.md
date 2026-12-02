@@ -31,9 +31,10 @@ Compatibility table
 
 | Compose Multiplatform | Compottie                                                                                                                                                                           |
 |:---------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.12                  | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie)             |
-| 1.11                  | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie/2.2.4)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie/2.2.4) |
-| 1.10                  | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie/2.1.0)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie/2.1.0) |
+|         1.13          | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie)             |
+|         1.12          | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie/2.3.3)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie/2.3.3) |
+|         1.11          | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie/2.2.4)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie/2.2.4) |
+|         1.10          | [![Maven Central](https://img.shields.io/maven-central/v/io.github.alexzhirkevich/compottie/2.1.0)](https://central.sonatype.com/artifact/io.github.alexzhirkevich/compottie/2.1.0) |
 
 Add as a Gradle dependency
 
