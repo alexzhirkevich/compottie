@@ -29,12 +29,11 @@ public class AnimationState @PublishedApi internal constructor(
     internal val textMeasurer: TextMeasurer,
     internal val assets: Map<String, LottieAsset>,
     internal val fonts: Map<String, FontFamily>,
-    theme : String?,
+    theme: String?,
     frame: Float,
-    applyOpacityToLayers : Boolean,
+    applyOpacityToLayers: Boolean,
     clipToCompositionBounds: Boolean,
     clipTextToBoundingBoxes: Boolean,
-    enableTextGrouping : Boolean,
     enableMergePaths: Boolean,
     enableExpressions: Boolean,
     layer: Layer,
@@ -95,7 +94,6 @@ public class AnimationState @PublishedApi internal constructor(
     internal var applyOpacityToLayers by mutableStateOf(applyOpacityToLayers)
     internal var enableMergePaths by mutableStateOf(enableMergePaths)
     internal var enableExpressions by mutableStateOf(enableExpressions)
-    internal var enableTextGrouping by mutableStateOf(enableTextGrouping)
     internal var theme by mutableStateOf(theme)
 
     internal var thisLayer: Layer = layer
