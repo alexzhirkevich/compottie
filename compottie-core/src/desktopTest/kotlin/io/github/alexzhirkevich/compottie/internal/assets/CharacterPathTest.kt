@@ -48,7 +48,6 @@ class CharacterPathTest {
             textMeasurer = TextMeasurer(mockFontFamilyResolver(), Density(1f), LayoutDirection.Ltr),
             applyOpacityToLayers = false,
             clipTextToBoundingBoxes = false,
-            enableTextGrouping = false,
             clipToCompositionBounds = true,
             enableMergePaths = false,
             enableExpressions = false,
