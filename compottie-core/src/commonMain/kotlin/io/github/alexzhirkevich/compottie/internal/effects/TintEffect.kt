@@ -3,6 +3,7 @@ package io.github.alexzhirkevich.compottie.internal.effects
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import io.github.alexzhirkevich.compottie.internal.AnimationState
 import io.github.alexzhirkevich.compottie.internal.animation.RawProperty
@@ -46,7 +47,8 @@ internal class TintEffect(
     override fun apply(
         paint: Paint,
         animationState: AnimationState,
-        effectState: LayerEffectsState
+        effectState: LayerEffectsState,
+        matrix: Matrix
     ) {
         val intensity = (intensity?.interpolatedNorm(animationState) ?: 1f).coerceIn(0f, 1f)
 

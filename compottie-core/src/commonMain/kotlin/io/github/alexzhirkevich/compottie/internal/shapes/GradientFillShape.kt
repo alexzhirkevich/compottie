@@ -150,7 +150,7 @@ internal class GradientFillShape(
             gradientCache = gradientCache
         )
 
-        state.thisLayer.effectsApplier.applyTo(paint, state, effectsState)
+        state.thisLayer.effectsApplier.applyTo(paint, state, effectsState, parentMatrix)
 
         buildPath(state, parentMatrix)
 

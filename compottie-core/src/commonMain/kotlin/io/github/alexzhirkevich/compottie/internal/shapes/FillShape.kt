@@ -131,7 +131,7 @@ internal class FillShape(
 
         roundShape?.applyTo(paint, state)
 
-        state.thisLayer.effectsApplier.applyTo(paint, state, effectsState)
+        state.thisLayer.effectsApplier.applyTo(paint, state, effectsState, parentMatrix)
 
         buildPath(state, parentMatrix)
 

@@ -1,6 +1,6 @@
 package io.github.alexzhirkevich.compottie.internal.effects
 
-import androidx.compose.animation.core.rememberTransition
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import io.github.alexzhirkevich.compottie.internal.AnimationState
 import io.github.alexzhirkevich.compottie.internal.animation.RawProperty
@@ -36,9 +36,11 @@ internal class BlurEffect(
     override fun apply(
         paint: Paint,
         animationState: AnimationState,
-        effectState: LayerEffectsState
+        effectState: LayerEffectsState,
+        matrix: Matrix
     ) {
         val radius = radius?.interpolatedFloat(animationState)
+            ?.times(maxOf(matrix.values[Matrix.ScaleX], matrix.values[Matrix.ScaleY]))
         if (radius == null || radius <= 0f)
             return
 

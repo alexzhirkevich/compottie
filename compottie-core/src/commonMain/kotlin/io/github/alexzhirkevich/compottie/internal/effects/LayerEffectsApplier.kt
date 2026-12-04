@@ -2,6 +2,7 @@ package io.github.alexzhirkevich.compottie.internal.effects
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.util.fastForEachReversed
 import io.github.alexzhirkevich.compottie.internal.AnimationState
@@ -11,10 +12,15 @@ import io.github.alexzhirkevich.compottie.internal.platform.effects.PlatformDrop
 internal class LayerEffectsApplier(
     private val layer: BaseLayer
 ) {
-    fun applyTo(paint: Paint, animationState: AnimationState, effectState : LayerEffectsState) {
+    fun applyTo(
+        paint: Paint,
+        animationState: AnimationState,
+        effectState : LayerEffectsState,
+        matrix: Matrix
+    ) {
 
         layer.effects.fastForEachReversed {
-            it.apply(paint, animationState, effectState)
+            it.apply(paint, animationState, effectState, matrix)
         }
 
         effectState.lastPaint = paint

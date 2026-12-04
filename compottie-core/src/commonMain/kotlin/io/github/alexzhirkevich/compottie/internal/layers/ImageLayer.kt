@@ -112,7 +112,7 @@ internal class ImageLayer(
 
         paint.alpha = parentAlpha
 
-        effectsApplier.applyTo(paint, state, effectState)
+        effectsApplier.applyTo(paint, state, effectState, parentMatrix)
 
         drawScope.drawIntoCanvas { canvas ->
             canvas.save()

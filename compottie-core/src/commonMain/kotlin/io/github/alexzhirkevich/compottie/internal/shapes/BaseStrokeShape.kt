@@ -185,7 +185,7 @@ internal abstract class BaseStrokeShape() : Shape, DrawingContent {
 
         applyDashPatternIfNeeded(state)
 
-        state.thisLayer.effectsApplier.applyTo(paint, state, effectsState)
+        state.thisLayer.effectsApplier.applyTo(paint, state, effectsState, parentMatrix )
 
         roundShape?.applyTo(paint, state)
 

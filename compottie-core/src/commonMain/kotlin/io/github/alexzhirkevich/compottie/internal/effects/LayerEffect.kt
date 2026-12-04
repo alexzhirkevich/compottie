@@ -1,5 +1,6 @@
 package io.github.alexzhirkevich.compottie.internal.effects
 
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.util.fastForEach
 import io.github.alexzhirkevich.compottie.internal.AnimationState
@@ -44,9 +45,10 @@ internal sealed class LayerEffect : ExpressionHolder, Callable {
     }
 
     abstract fun apply(
-        paint : Paint,
+        paint: Paint,
         animationState: AnimationState,
-        effectState: LayerEffectsState
+        effectState: LayerEffectsState,
+        matrix: Matrix
     )
 
     abstract fun copy(): LayerEffect
@@ -98,7 +100,8 @@ internal sealed class LayerEffect : ExpressionHolder, Callable {
         override fun apply(
             paint: Paint,
             animationState: AnimationState,
-            effectState: LayerEffectsState
+            effectState: LayerEffectsState,
+            matrix: Matrix
         ) {
         }
 
