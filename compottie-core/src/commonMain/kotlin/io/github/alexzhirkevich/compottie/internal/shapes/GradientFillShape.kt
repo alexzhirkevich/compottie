@@ -179,6 +179,7 @@ internal class GradientFillShape(
             pathBuilder.addPath(it, matrix)
         }
         pathBuilder.setTo(path)
+        path.fillType = fillType
     }
 
     override fun setDynamicProperties(basePath: String?, properties: DynamicShapeLayerProvider?) {

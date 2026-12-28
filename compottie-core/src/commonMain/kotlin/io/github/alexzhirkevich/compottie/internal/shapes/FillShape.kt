@@ -135,8 +135,6 @@ internal class FillShape(
 
         buildPath(state, parentMatrix)
 
-        path.fillType = fillType
-
         drawScope.drawContext.canvas.drawPath(path, paint)
     }
     override fun getBounds(
@@ -161,6 +159,7 @@ internal class FillShape(
             pathBuilder.addPath(it, matrix)
         }
         pathBuilder.setTo(path)
+        path.fillType = fillType
     }
 
     override fun setDynamicProperties(basePath: String?, properties: DynamicShapeLayerProvider?) {
