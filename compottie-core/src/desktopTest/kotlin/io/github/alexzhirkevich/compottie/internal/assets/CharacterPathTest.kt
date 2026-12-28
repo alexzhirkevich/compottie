@@ -15,6 +15,7 @@ import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.LottiePainterImpl
 import io.github.alexzhirkevich.compottie.internal.LottieJson
 import io.github.alexzhirkevich.compottie.mockFontFamilyResolver
+import io.github.alexzhirkevich.compottie.setupCompose
 import kotlinx.coroutines.runBlocking
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.Test
@@ -22,6 +23,10 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertTrue
 
 class CharacterPathTest {
+
+    init {
+        setupCompose()
+    }
 
     /** A text draws the same glyph at each place where its character occurs. */
     @Test

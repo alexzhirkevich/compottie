@@ -31,6 +31,10 @@ import kotlin.test.assertTrue
  * */
 class PathCacheTest {
 
+    init {
+        setupCompose()
+    }
+
     @Test
     fun cachedPathsDrawLikeNewPainters() {
         for ((name, json) in ANIMATIONS) {

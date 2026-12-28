@@ -6,6 +6,7 @@ import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.LottiePainterImpl
 import io.github.alexzhirkevich.compottie.internal.AnimationState
 import io.github.alexzhirkevich.compottie.mockFontFamilyResolver
+import io.github.alexzhirkevich.compottie.setupCompose
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -18,6 +19,10 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class PathSourcesTest {
+
+    init {
+        setupCompose()
+    }
 
     private class FakeContent(var version: Int) : PathContent {
         val path = Path()
